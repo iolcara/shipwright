@@ -141,6 +141,7 @@ static std::string times(double value) { return with(value < 0.995 ? "%.2fX" : v
 std::string App::headline() const {
   switch (contest.stage()) {
     case Contest::MEASURING: return "MEASURING";
+    case Contest::NO_MEMORY:
     case Contest::FAILED: return "NO RESULT";
     case Contest::DONE: break;
     default: return "SHIPWRIGHT";
@@ -153,6 +154,7 @@ std::string App::note(int line) const {
     case Contest::MEASURING:
       return line == 0 ? "TURN " + std::to_string(contest.turns() + 1) + " OF " + std::to_string(contest.all_turns()) : line == 1 ? "THE TWO CREWS TAKE TURNS, SO" : line == 2 ? "NEITHER SLOWS THE OTHER DOWN." : "";
     case Contest::FAILED: return line == 0 ? "THE MEASURING DIDN'T WORK." : line == 1 ? "PLEASE TRY AGAIN." : "";
+    case Contest::NO_MEMORY: return line == 0 ? "NOT ENOUGH MEMORY. CLOSE" : line == 1 ? "SOME APPS AND TRY AGAIN." : "";
     case Contest::DONE: break;
     default: return line < 2 ? ABOUT[job][line] : line == 2 ? "WHO WILL FINISH FIRST?" : "";
   }

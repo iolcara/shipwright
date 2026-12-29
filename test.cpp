@@ -160,6 +160,12 @@ int main() {
   check(real.held() >= 3 * 768 * 768, "the tables are in memory while it's measured");
   real.stop();
   check(real.held() == 0 && real.stage() == Contest::WAITING, "and they're given back when it stops");
+  static const Job HUGE_JOB = {"HUGE", 2000000000, JOBS[0].plank};
+  real.start(HUGE_JOB);
+  check(real.stage() == Contest::NO_MEMORY && real.held() == 0, "if there isn't enough memory, it says so instead of crashing");
+  real.start(JOBS[0]);
+  check(real.stage() == Contest::MEASURING, "and it can try again");
+  real.stop();
 
   // ---- The real meter ----
   before = read_meter();

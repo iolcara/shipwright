@@ -148,6 +148,10 @@ int main() {
   check(app.figure(0, 2) == "-" && app.note(1) == "NO ENERGY COUNT ON THIS ONE.", "a computer without an energy count says so, and shows no number");
   broken = true; measure(app, 100, 50); broken = false;
   check(app.headline() == "NO RESULT" && !app.moving() && planks(app, 1) == 0, "no picture and no numbers if the crews got different answers");
+  static const Job HUGE_JOB = {"HUGE", 2000000000, JOBS[0].plank};  // no computer has room for this many numbers
+  app.contest.start(HUGE_JOB);
+  check(app.headline() == "NO RESULT" && app.note(0) == "NOT ENOUGH MEMORY. CLOSE" && app.note(1) == "SOME APPS AND TRY AGAIN.", "if there isn't enough memory, it says so, and what to do");
+  check(!app.moving() && app.figure(0, 0) == "-" && 8 + Canvas::text_width(app.note(0)) < 188 && 8 + Canvas::text_width(app.note(1)) < 188 && 8 + Canvas::text_width(app.headline(), 2) < 188, "with no made-up numbers, and the words fit");
 
   // The dashboard as it's really drawn: every number under its own heading, with the faster crew's in gold
   for (double crew : {50.0, 200.0}) {

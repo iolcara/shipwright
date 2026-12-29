@@ -3,14 +3,16 @@
 // up by one bad round, but the middle one ignores it.
 #include "contest.h"
 #include <algorithm>
+#include <exception>
 
 void Contest::start(const Job& next, const std::vector<int>& sizes) {
   job = &next;
   crews = sizes;
-  stock(yard, job->side);
+  taken = 0;
+  try { stock(yard, job->side); }
+  catch (const std::exception&) { finish(NO_MEMORY); return; }  // the computer couldn't spare it
   rounds.assign(crews.size(), {});
   costs.assign(crews.size(), Cost());
-  taken = 0;
   now = MEASURING;
 }
 

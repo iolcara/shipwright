@@ -20,6 +20,7 @@ int main(int count, char** words) {
   for (const Job& job : JOBS) {
     contest.start(job, {1, 2, 4, 8});
     while (contest.stage() == Contest::MEASURING) contest.work();
+    if (contest.stage() == Contest::NO_MEMORY) { std::fprintf(stderr, "Not enough memory. Close some apps and try again.\n"); return 1; }
     if (contest.stage() != Contest::DONE) { std::fprintf(stderr, "Couldn't measure %s.\n", job.name); return 1; }
     if (!table) std::printf("\n%-11s       clock  processor     energy  steady   planks each\n", job.name);
     for (int crew = 0; crew < 4; crew++) {

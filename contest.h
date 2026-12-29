@@ -13,7 +13,7 @@ struct Cost {
 // Has crews of different sizes do the same job, taking turns, for a few rounds.
 class Contest {
  public:
-  enum Stage { WAITING, MEASURING, DONE, FAILED };
+  enum Stage { WAITING, MEASURING, DONE, FAILED, NO_MEMORY };
 
   // The meter and the work are handed in, so tests can pretend that any amount was used.
   explicit Contest(Reading (*meter)() = read_meter, Log (*work)(const Job&, Yard&, int) = build, double warm = 0.03)
